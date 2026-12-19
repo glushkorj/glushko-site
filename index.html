@@ -166,9 +166,9 @@ header.top{border-bottom:1px solid var(--line);background:var(--bg)}
 
 <style>
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin:0}
-.gal figure{flex:none;scroll-snap-align:start;margin:0;width:220px}
+.gal figure{flex:none;scroll-snap-align:start;margin:0;width:min-content}
 .gal figure.wide{width:330px}
-.gal img{width:100%;height:230px;object-fit:cover;border-radius:4px;display:block;background:var(--band)}
+.gal img{width:auto;max-width:80vw;height:260px;object-fit:contain;border-radius:4px;display:block;background:var(--band)}
 .gal figcaption{font-size:14px;color:var(--soft);line-height:1.4;margin-top:8px}
 .galbar{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .galbar div{display:flex;gap:8px}
@@ -204,10 +204,10 @@ const P=[
  ['Bob1973','As a Stanford undergraduate, 1973',''],
  ['BobShaves1973','Clean-shaven Stanford undergraduate, 1973',''],
  ['BobAndLechWalesa2009','With Lech Wałęsa, July 2009','',1],
-   ['MidnightInParis.jpg','Midnight In Paris, September 2026','Pam Samuelson',1]
+ ['MidnightInParis.jpg','Midnight In Paris, September 2026','Pam Samuelson']
 ];
 const g=document.getElementById('gal');
-g.innerHTML=P.map(([f,c,by,w])=>`<figure${w?' class="wide"':''}><img src="photos/${f.includes('.')?f:f+' .webp'}" alt="Bob Glushko ${c.charAt(0).toLowerCase()+c.slice(1)}" loading="lazy"><figcaption>${c}${by?`<br>Photo: ${by}`:''}</figcaption></figure>`).join('');
+g.innerHTML=P.map(([f,c,by,w])=>`<figure${w?' class="wide"':''}><img src="photos/${f.includes('.')?f:f+'.webp'}" alt="Bob Glushko ${c.charAt(0).toLowerCase()+c.slice(1)}" loading="lazy"><figcaption>${c}${by?`<br>Photo: ${by}`:''}</figcaption></figure>`).join('');
 const step=d=>g.scrollBy({left:d*g.clientWidth*0.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);

@@ -203,10 +203,11 @@ const P=[
  ['BobAndElaineSvenonius2010','With Elaine Svenonius, 2010','Christine Borgman'],
  ['Bob1973','As a Stanford undergraduate, 1973',''],
  ['BobShaves1973','Clean-shaven Stanford undergraduate, 1973',''],
- ['BobAndLechWalesa2009','With Lech Wałęsa, July 2009','',1]
+ ['BobAndLechWalesa2009','With Lech Wałęsa, July 2009','',1],
+   ['MidnightInParis.jpg','Midnight In Paris, September 2026','Pam Samuelson',1]
 ];
 const g=document.getElementById('gal');
-g.innerHTML=P.map(([f,c,by,w])=>`<figure${w?' class="wide"':''}><img src="photos/${f}.webp" alt="Bob Glushko ${c.charAt(0).toLowerCase()+c.slice(1)}" loading="lazy"><figcaption>${c}${by?`<br>Photo: ${by}`:''}</figcaption></figure>`).join('');
+g.innerHTML=P.map(([f,c,by,w])=>`<figure${w?' class="wide"':''}><img src="photos/${f.includes('.')?f:f+' .webp'}" alt="Bob Glushko ${c.charAt(0).toLowerCase()+c.slice(1)}" loading="lazy"><figcaption>${c}${by?`<br>Photo: ${by}`:''}</figcaption></figure>`).join('');
 const step=d=>g.scrollBy({left:d*g.clientWidth*0.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
